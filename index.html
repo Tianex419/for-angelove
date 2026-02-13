@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Angelove</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        #letter .container {
+            max-width: 1000px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(236, 72, 153, 0.4), 0 0 40px rgba(168, 85, 247, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(236, 72, 153, 0.6), 0 0 60px rgba(168, 85, 247, 0.5);
+            }
+        }
+
+        /* Landing Page */
+        .landing {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: glow 3s ease-in-out infinite;
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .landing h1 {
+            font-size: 3.5em;
+            color: #d946ef;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(217, 70, 239, 0.6), 0 0 40px rgba(217, 70, 239, 0.4);
+            background: none;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .landing h1:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 30px rgba(217, 70, 239, 0.8), 0 0 60px rgba(217, 70, 239, 0.6);
+        }
+
+        .landing p {
+            font-size: 1.5em;
+            color: #a855f7;
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3), 0 0 15px rgba(168, 85, 247, 0.3);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.7), 0 0 30px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-2px) scale(1.02);
+            transition: all 0.1s ease;
+        }
+
+        /* Slideshow */
+        .slideshow-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: glow 3s ease-in-out infinite;
+            max-width: 100%;
+            margin: 0 auto;
+            transition: all 0.4s ease;
+        }
+
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active-slide {
+            display: block;
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 20px;
+            margin: 0 auto 20px auto;
+            display: block;
+            background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%);
+            padding: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .slide-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(217, 70, 239, 0.3);
+        }
+
+        .slide-caption {
+            font-size: 1.8em;
+            color: #d946ef;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(217, 70, 239, 0.6), 0 0 40px rgba(217, 70, 239, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .slide-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .slide-controls .btn {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .slide-controls .btn:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .slide-controls .btn:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: glow 3s ease-in-out infinite;
+            max-width: 100%;
+            margin: 0 auto;
+            transition: all 0.4s ease;
+        }
+
+        .question-card h2 {
+            font-size: 2em;
+            color: #d946ef;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            text-shadow: 0 0 20px rgba(217, 70, 239, 0.6), 0 0 40px rgba(217, 70, 239, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .button-group .btn {
+            min-width: 150px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .button-group .btn:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .button-group .btn:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-yes:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-no:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+
+        .popup.show {
+            display: flex;
+            background: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.5), 0 0 60px rgba(168, 85, 247, 0.4);
+            animation: popupBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popupBounce {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup-content h3 {
+            color: #d946ef;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(217, 70, 239, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* Letter */
+        .letter-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: glow 3s ease-in-out infinite;
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            transition: all 0.4s ease;
+        }
+
+        .letter-content {
+            background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%);
+            padding: 30px 50px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            transition: all 0.4s ease;
+        }
+
+        .letter-content:hover {
+            box-shadow: 0 10px 30px rgba(217, 70, 239, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .letter-content h2 {
+            color: #d946ef;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 25px rgba(217, 70, 239, 0.6), 0 0 50px rgba(217, 70, 239, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .letter-content p {
+            color: #6b21a8;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .letter-content p:hover {
+            color: #581c87;
+            transform: translateX(5px);
+        }
+
+        /* Final Screen - Homepage Style */
+        #final .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .homepage-wrapper {
+            text-align: center;
+            width: 100%;
+        }
+
+        .homepage-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: glow 3s ease-in-out infinite;
+            transition: all 0.4s ease;
+            width: 100%;
+        }
+
+        .homepage-card h2 {
+            font-size: 2.5em;
+            color: #d946ef;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(217, 70, 239, 0.6), 0 0 40px rgba(217, 70, 239, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .venue-card {
+            background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            transition: all 0.4s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .venue-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(217, 70, 239, 0.3);
+        }
+
+        .venue-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            margin: 0 auto 25px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .venue-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .venue-details {
+            text-align: left;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .venue-details:hover {
+            box-shadow: 0 10px 25px rgba(217, 70, 239, 0.15);
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #6b21a8;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .detail-row:hover {
+            transform: translateX(10px);
+            color: #581c87;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-icon {
+            font-size: 1.8em;
+            transition: all 0.3s ease;
+        }
+
+        .detail-row:hover .detail-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .detail-text {
+            flex: 1;
+        }
+
+        .detail-text strong {
+            display: block;
+            color: #d946ef;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .love-note {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            color: #d946ef;
+            font-size: 1.3em;
+            font-weight: 600;
+            line-height: 1.6;
+            transition: all 0.4s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .love-note:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(217, 70, 239, 0.3);
+            background: linear-gradient(135deg, #ffffff 0%, #fce7f3 100%);
+        }
+
+        @keyframes popupSlide {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.8em;
+            color: #999;
+            cursor: pointer;
+            line-height: 1;
+            transition: all 0.3s ease;
+        }
+
+        .popup-close:hover {
+            color: #333;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .memory-popup h3 {
+            color: #ec4899;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .memory-image {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            max-height: 250px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .memory-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .memory-note {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .memory-note:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .memory-note-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .memory-note p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .memory-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        .delete-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ec4899 0%, #d946ef 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #ec4899;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .map-marker {
+            width: 40px;
+            height: 40px;
+            background: #ec4899;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .map-marker:hover {
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            #letter .container {
+                max-width: 100%;
+            }
+
+            #final .container {
+                max-width: 100%;
+            }
+
+            .landing {
+                padding: 40px 20px;
+            }
+
+            .landing h1 {
+                font-size: 2.5em;
+            }
+
+            .landing p {
+                font-size: 1.2em;
+            }
+
+            .slideshow-container {
+                padding: 20px;
+            }
+
+            .slide-caption {
+                font-size: 1.4em;
+            }
+
+            .slide-controls {
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            .slide-controls .btn {
+                flex: 1;
+                width: auto;
+                padding: 15px 20px;
+                font-size: 1.1em;
+            }
+
+            .question-card {
+                padding: 30px 20px;
+            }
+
+            .question-card h2 {
+                font-size: 1.5em;
+            }
+
+            .button-group {
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            .button-group .btn {
+                flex: 1;
+                width: auto;
+                min-width: auto;
+                padding: 15px 20px;
+                font-size: 1.1em;
+            }
+
+            .letter-card {
+                padding: 30px 20px;
+            }
+
+            .letter-content {
+                padding: 20px;
+            }
+
+            .letter-content h2 {
+                font-size: 2em;
+            }
+
+            .letter-content p {
+                font-size: 1em;
+            }
+
+            .homepage-card {
+                padding: 25px 15px;
+                border-radius: 20px;
+            }
+
+            .homepage-card h2 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+
+            .venue-card {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+
+            .venue-image {
+                max-width: 100%;
+                margin-bottom: 20px;
+                border-radius: 12px;
+            }
+
+            .venue-details {
+                padding: 20px 15px;
+                margin-top: 15px;
+                margin-bottom: 15px;
+                border-radius: 12px;
+            }
+
+            .detail-row {
+                flex-direction: row;
+                gap: 12px;
+                margin-bottom: 18px;
+                font-size: 0.95em;
+                align-items: flex-start;
+            }
+
+            .detail-row:hover {
+                transform: translateX(5px);
+            }
+
+            .detail-icon {
+                font-size: 1.4em;
+                flex-shrink: 0;
+            }
+
+            .detail-text {
+                flex: 1;
+                text-align: left;
+            }
+
+            .detail-text strong {
+                font-size: 1em;
+                margin-bottom: 3px;
+            }
+
+            .love-note {
+                padding: 18px 15px;
+                font-size: 1em;
+                line-height: 1.5;
+                margin: 0;
+                border-radius: 12px;
+                text-align: center;
+            }
+
+            .memory-popup {
+                max-width: 90%;
+                padding: 20px;
+            }
+
+            .popup-content {
+                margin: 0 20px;
+                padding: 30px 20px;
+            }
+
+            .popup-content h3 {
+                font-size: 1.4em;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing" class="screen active">
+            <div class="landing">
+                <h1>For Angelove ♡</h1>
+                <p>Something special for you</p>
+                <button class="btn" onclick="showSlideshow()">Click to begin</button>
+            </div>
+        </div>
+
+        <!-- Slideshow -->
+        <div id="slideshow" class="screen">
+            <div class="slideshow-container">
+                <div class="slide active-slide">
+                    <img src="images/TJ CONCERT.png" alt="Our First Concert" class="slide-image">
+                    <div class="slide-caption">Our First Concert</div>
+                    <div class="slide-controls">
+                        <button class="btn" onclick="previousSlide()">← Back</button>
+                        <button class="btn" onclick="nextSlide()">Next →</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="images/BEN & BEN CONCERT.png" alt="Our Second Concert" class="slide-image">
+                    <div class="slide-caption">Our Second Concert</div>
+                    <div class="slide-controls">
+                        <button class="btn" onclick="previousSlide()">← Back</button>
+                        <button class="btn" onclick="nextSlide()">Next →</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="images/KINANAO AWARDS.png" alt="My number #1 supporter" class="slide-image">
+                    <div class="slide-caption">My number #1 supporter</div>
+                    <div class="slide-controls">
+                        <button class="btn" onclick="previousSlide()">← Back</button>
+                        <button class="btn" onclick="nextSlide()">Next →</button>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="images/VITAMINSEA.png" alt="Our first vitaminsea of 2026" class="slide-image">
+                    <div class="slide-caption">Our first vitaminsea of 2026</div>
+                    <div class="slide-controls">
+                        <button class="btn" onclick="previousSlide()">← Previous</button>
+                        <button class="btn" onclick="showQuestion()">Continue →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question" class="screen">
+            <div class="question-card">
+                <h2>There's one question I've been waiting to ask you...and I confidently you said yes.</h2>
+                <div class="button-group">
+                    <button class="btn btn-yes" onclick="showLetter()">Yes</button>
+                    <button class="btn btn-no" onclick="showPopup()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Letter -->
+        <div id="letter" class="screen">
+            <div class="letter-card">
+                <div class="letter-content">
+                    <h2>Happy Birthday & Valentine's Day! 😘💗 </h2>
+                    <p>Dear My Angelove,</p>
+                    <p> I just want you to know how deeply I love you. No matter what challenges we face in our relationship, I will always choose you. Through misunderstandings, hard days, and silent battles, my heart remains yours. Loving you is not just a feeling, it’s a decision I make every single day.
+
+On this special day, not only is it Valentine’s, but it’s also your birthday, the day God gave the world the most beautiful blessing in my life. I thank Him for you, and I pray that He continues to guide our relationship, strengthen our love, and lead us to something everlasting.
+
+No matter what happens, I am here. I choose you. I love you. Always.
+
+Happy Birthday and Happy Valentine’s, my langga/Bb 😘💗</p>
+
+Yours forever
+                </div>
+                <button class="btn" onclick="showFinal()">Continue</button>
+            </div>
+        </div>
+
+        <!-- Final Screen - Food App -->
+        <div id="final" class="screen">
+            <div class="homepage-wrapper">
+                <div class="homepage-card">
+                    <h2>Let's Meet Up! 🍗</h2>
+                    
+                    <div class="venue-card">
+                        <img src="images/Wing It.jpg" alt="Wing It!" class="venue-image">
+                        
+                        <div class="venue-details">
+                            <div class="detail-row">
+                                <span class="detail-icon">📍</span>
+                                <div class="detail-text">
+                                    <strong>Location</strong>
+                                    Wing It! - Centrio Mall, Second Floor
+                                </div>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <span class="detail-icon">🕐</span>
+                                <div class="detail-text">
+                                    <strong>Time</strong>
+                                    5:30 PM
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="love-note">
+                            See you at Wing It! Ga/Bb at Centrio Mall Second floor 5:30PM I love you ga mwaaa 😘 💗
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <h3>Nice Try... but I think you meant yes? 😊</h3>
+            <button class="btn" onclick="closePopup()">Okay, Yes</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showSlideshow() {
+            showScreen('slideshow');
+            currentSlide = 0;
+            updateSlide();
+        }
+
+        function updateSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active-slide');
+                if (index === currentSlide) {
+                    slide.classList.add('active-slide');
+                    
+                    // Hide back button on first slide
+                    const backButton = slide.querySelector('.slide-controls button:first-child');
+                    if (currentSlide === 0) {
+                        backButton.style.display = 'none';
+                    } else {
+                        backButton.style.display = 'inline-block';
+                    }
+                }
+            });
+        }
+
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function showQuestion() {
+            showScreen('question');
+        }
+
+        function showPopup() {
+            document.getElementById('popup').classList.add('show');
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+        }
+
+        function showLetter() {
+            showScreen('letter');
+        }
+
+        function showFinal() {
+            showScreen('final');
+        }
+    </script>
+</body>
+</html>
